@@ -1,8 +1,0 @@
-services:
-  - type: web
-    name: aquatic-ai
-    runtime: docker
-    plan: free
-    envVars:
-      - key: AQUATIC_GEMINI_API_KEY
-        sync: false
