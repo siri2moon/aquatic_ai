@@ -1,6 +1,6 @@
 from datetime import datetime
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Request
 
 from app.models.schemas import (
     ChatImage,
@@ -16,14 +16,15 @@ router = APIRouter(tags=["images"])
 
 
 @router.get("/sessions/{session_id}/images", response_model=ImageList)
-async def list_images(session_id: str):
+async def list_images(session_id: str, request: Request):
     session = session_manager.get(session_id)
     if not session:
         raise HTTPException(status_code=404, detail="Session not found")
 
+    base_url = str(request.base_url).rstrip("/")
     images = [
         ImageInfo(
-            url=img["url"],
+            url=f"{base_url}{img['url']}",
             prompt_used=img["prompt_used"],
             model=img["model"],
             created_at=img["created_at"],
@@ -34,7 +35,7 @@ async def list_images(session_id: str):
 
 
 @router.post("/sessions/{session_id}/regenerate", response_model=RegenerateResponse)
-async def regenerate_image(session_id: str, body: RegenerateRequest | None = None):
+async def regenerate_image(session_id: str, request: Request, body: RegenerateRequest | None = None):
     session = session_manager.get(session_id)
     if not session:
         raise HTTPException(status_code=404, detail="Session not found")
@@ -56,9 +57,10 @@ async def regenerate_image(session_id: str, body: RegenerateRequest | None = Non
     except Exception as e:
         raise HTTPException(status_code=502, detail=f"Image generation failed: {e}")
 
+    base_url = str(request.base_url).rstrip("/")
     chat_images = []
     for img in results:
         session.add_image(img["url"], img["prompt_used"])
-        chat_images.append(ChatImage(url=img["url"], prompt_used=img["prompt_used"]))
+        chat_images.append(ChatImage(url=f"{base_url}{img['url']}", prompt_used=img["prompt_used"]))
 
     return RegenerateResponse(images=chat_images)

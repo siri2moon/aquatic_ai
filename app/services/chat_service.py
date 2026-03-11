@@ -16,7 +16,7 @@ logger = logging.getLogger(__name__)
 READY_MARKER = "[READY_TO_GENERATE]"
 
 
-async def process_chat(session: Session, user_message: str) -> ChatResponse:
+async def process_chat(session: Session, user_message: str, base_url: str = "") -> ChatResponse:
     """Process a user message: run multi-turn chat, detect readiness, generate images."""
     # Record user message
     session.add_message(MessageRole.USER, user_message)
@@ -38,7 +38,7 @@ async def process_chat(session: Session, user_message: str) -> ChatResponse:
 
     # Check if assistant indicates readiness to generate
     if READY_MARKER in assistant_text:
-        return await _handle_generation(session, assistant_text)
+        return await _handle_generation(session, assistant_text, base_url=base_url)
 
     # Normal follow-up response
     session.add_message(MessageRole.ASSISTANT, assistant_text)
@@ -49,7 +49,7 @@ async def process_chat(session: Session, user_message: str) -> ChatResponse:
     )
 
 
-async def _handle_generation(session: Session, assistant_text: str) -> ChatResponse:
+async def _handle_generation(session: Session, assistant_text: str, base_url: str = "") -> ChatResponse:
     """Extract specs, build prompt, generate image, return response."""
     # Split text at marker
     marker_idx = assistant_text.index(READY_MARKER)
@@ -88,7 +88,8 @@ async def _handle_generation(session: Session, assistant_text: str) -> ChatRespo
     chat_images = []
     for img in image_results:
         session.add_image(img["url"], img["prompt_used"])
-        chat_images.append(ChatImage(url=img["url"], prompt_used=img["prompt_used"]))
+        full_url = f"{base_url}{img['url']}" if base_url else img["url"]
+        chat_images.append(ChatImage(url=full_url, prompt_used=img["prompt_used"]))
 
     # Build response message
     response_msg = user_facing_text if user_facing_text else "Here's your aquarium design!"
