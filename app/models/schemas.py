@@ -46,6 +46,19 @@ class SessionList(BaseModel):
     sessions: list[SessionInfo]
 
 
+# --- Products ---
+
+class ProductRecommendation(BaseModel):
+    id: str
+    name: str
+    link: str
+    category: str
+    description: str
+    price_range: str
+    image_url: str = ""
+    match_score: int = 0
+
+
 # --- Chat ---
 
 class ChatRequest(BaseModel):
@@ -68,6 +81,7 @@ class ChatResponse(BaseModel):
     message: str
     images: list[ChatImage] = []
     ready_to_generate: bool = False
+    recommended_products: list[ProductRecommendation] = []
 
 
 class ChatHistory(BaseModel):

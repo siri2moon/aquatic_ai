@@ -1,0 +1,104 @@
+{
+  "products": [
+    {
+      "id": "substrate-001",
+      "name": "ADA Aqua Soil Amazonia Ver.2",
+      "link": "https://affiliate.example.com/ada-amazonia",
+      "category": "substrate",
+      "tags": ["ada amazonia", "nature aquarium", "iwagumi", "planted tank", "carpeting plants", "aqua soil"],
+      "description": "Premium nutrient-rich substrate ideal for planted tanks and carpeting plants",
+      "price_range": "$$",
+      "image_url": ""
+    },
+    {
+      "id": "filter-001",
+      "name": "Oase BioMaster Thermo 350",
+      "link": "https://affiliate.example.com/oase-biomaster-350",
+      "category": "filter",
+      "tags": ["oase biomaster", "canister filter", "60cm", "90cm", "nature aquarium", "planted tank", "built-in heater"],
+      "description": "External canister filter with integrated heater for tanks up to 350L",
+      "price_range": "$$$",
+      "image_url": ""
+    },
+    {
+      "id": "lighting-001",
+      "name": "Chihiros WRGB II 60",
+      "link": "https://affiliate.example.com/chihiros-wrgb2-60",
+      "category": "lighting",
+      "tags": ["chihiros wrgb", "rgb led", "60cm", "high light", "planted tank", "nature aquarium", "dutch", "red plants", "carpeting plants"],
+      "description": "Full-spectrum RGB LED light with app control for 60cm tanks",
+      "price_range": "$$$",
+      "image_url": ""
+    },
+    {
+      "id": "co2-001",
+      "name": "CO2Art Pro-Elite Regulator",
+      "link": "https://affiliate.example.com/co2art-pro-elite",
+      "category": "co2",
+      "tags": ["co2art", "co2 regulator", "planted tank", "nature aquarium", "dutch", "iwagumi", "high light"],
+      "description": "Dual-stage CO2 regulator with solenoid and bubble counter",
+      "price_range": "$$$",
+      "image_url": ""
+    },
+    {
+      "id": "hardscape-001",
+      "name": "Seiryu Stone (10kg)",
+      "link": "https://affiliate.example.com/seiryu-stone",
+      "category": "hardscape",
+      "tags": ["seiryu stone", "iwagumi", "nature aquarium", "dragon stone", "rock", "aquascaping"],
+      "description": "Natural blue-grey limestone rock popular for Iwagumi and Nature Aquarium styles",
+      "price_range": "$$",
+      "image_url": ""
+    },
+    {
+      "id": "hardscape-002",
+      "name": "Spider Wood (Large)",
+      "link": "https://affiliate.example.com/spider-wood",
+      "category": "hardscape",
+      "tags": ["spider wood", "driftwood", "nature aquarium", "jungle", "biotope", "wood"],
+      "description": "Branching driftwood with natural character for aquascaping layouts",
+      "price_range": "$$",
+      "image_url": ""
+    },
+    {
+      "id": "plant-001",
+      "name": "Tropica Monte Carlo (1-2-Grow)",
+      "link": "https://affiliate.example.com/tropica-monte-carlo",
+      "category": "plant",
+      "tags": ["monte carlo", "micranthemum", "carpeting plants", "foreground", "nature aquarium", "iwagumi", "tissue culture"],
+      "description": "Easy carpeting plant, great alternative to HC Cuba for foreground",
+      "price_range": "$",
+      "image_url": ""
+    },
+    {
+      "id": "plant-002",
+      "name": "Tropica Rotala H'Ra (1-2-Grow)",
+      "link": "https://affiliate.example.com/tropica-rotala-hra",
+      "category": "plant",
+      "tags": ["rotala", "rotala hra", "red plants", "background", "dutch", "nature aquarium", "high light", "stem plant"],
+      "description": "Vibrant red stem plant for midground and background placement",
+      "price_range": "$",
+      "image_url": ""
+    },
+    {
+      "id": "fish-001",
+      "name": "Ember Tetra (School of 10)",
+      "link": "https://affiliate.example.com/ember-tetra",
+      "category": "fish",
+      "tags": ["ember tetra", "nano", "schooling fish", "nature aquarium", "planted tank", "peaceful"],
+      "description": "Tiny warm-orange schooling fish perfect for nano and planted tanks",
+      "price_range": "$",
+      "image_url": ""
+    },
+    {
+      "id": "fertilizer-001",
+      "name": "APT Complete by 2Hr Aquarist",
+      "link": "https://affiliate.example.com/apt-complete",
+      "category": "fertilizer",
+      "tags": ["apt complete", "2hr aquarist", "liquid fertilizer", "planted tank", "nature aquarium", "all-in-one", "dutch"],
+      "description": "All-in-one liquid fertilizer for planted aquariums",
+      "price_range": "$$",
+      "image_url": ""
+    }
+  ]
+}

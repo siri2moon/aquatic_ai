@@ -5,9 +5,10 @@ import logging
 from google import genai
 from google.genai import types
 
-from app.models.schemas import ChatImage, ChatResponse, MessageRole
+from app.models.schemas import ChatImage, ChatResponse, MessageRole, ProductRecommendation
 from app.prompts.system_prompt import SYSTEM_PROMPT
 from app.services.image_service import generate_image, get_client
+from app.services.product_service import match_products
 from app.services.prompt_builder import build_image_prompt, extract_specs_json
 from app.services.session_manager import Session
 
@@ -58,6 +59,7 @@ async def _handle_generation(session: Session, assistant_text: str, base_url: st
 
     # Extract specs JSON
     specs = extract_specs_json(specs_text)
+    recommended_products: list[ProductRecommendation] = []
     if specs is None:
         # Fallback: use the raw text after marker as prompt
         logger.warning("Could not parse specs JSON, using fallback prompt")
@@ -67,6 +69,10 @@ async def _handle_generation(session: Session, assistant_text: str, base_url: st
     else:
         session.last_specs = specs
         prompt = build_image_prompt(specs)
+        # Match affiliate products based on specs
+        recommended_products = [
+            ProductRecommendation(**p) for p in match_products(specs)
+        ]
 
     session.last_prompt = prompt
 
@@ -82,7 +88,12 @@ async def _handle_generation(session: Session, assistant_text: str, base_url: st
         logger.error("Image generation failed: %s", e)
         error_msg = f"{user_facing_text}\n\nI had the design ready, but image generation encountered an error: {e}. Please try again or adjust your preferences."
         session.add_message(MessageRole.ASSISTANT, error_msg)
-        return ChatResponse(message=error_msg, images=[], ready_to_generate=True)
+        return ChatResponse(
+            message=error_msg,
+            images=[],
+            ready_to_generate=True,
+            recommended_products=recommended_products,
+        )
 
     # Record images
     chat_images = []
@@ -99,6 +110,7 @@ async def _handle_generation(session: Session, assistant_text: str, base_url: st
         message=response_msg,
         images=chat_images,
         ready_to_generate=True,
+        recommended_products=recommended_products,
     )
 
 
