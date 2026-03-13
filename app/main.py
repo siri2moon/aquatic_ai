@@ -3,9 +3,11 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
 from app.api.router import api_router
+from app.auth.firebase import init_firebase
 from app.config import settings
 
 logging.basicConfig(
@@ -18,6 +20,9 @@ logger = logging.getLogger(__name__)
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     # Startup
+    init_firebase()
+    logger.info("Firebase Auth initialized (disabled=%s)", settings.auth_disabled)
+
     image_dir = Path(settings.image_dir)
     image_dir.mkdir(parents=True, exist_ok=True)
     logger.info("Image directory ready: %s", image_dir.resolve())
@@ -33,6 +38,14 @@ app = FastAPI(
     description="AI-powered aquarium design assistant with image generation",
     version="0.1.0",
     lifespan=lifespan,
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 # Mount static files for generated images

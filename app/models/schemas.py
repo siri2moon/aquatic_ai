@@ -40,6 +40,7 @@ class SessionInfo(BaseModel):
     created_at: datetime
     message_count: int = 0
     images_generated: int = 0
+    owner_uid: str = ""
 
 
 class SessionList(BaseModel):

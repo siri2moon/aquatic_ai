@@ -15,10 +15,11 @@ from app.models.schemas import (
 
 
 class Session:
-    def __init__(self, model: ImageModel, aspect_ratio: AspectRatio) -> None:
+    def __init__(self, model: ImageModel, aspect_ratio: AspectRatio, owner_uid: str = "") -> None:
         self.id = uuid.uuid4().hex[:12]
         self.model = model
         self.aspect_ratio = aspect_ratio
+        self.owner_uid = owner_uid
         self.created_at = datetime.utcnow()
         self.messages: list[ChatMessage] = []
         self.images: list[dict] = []
@@ -69,6 +70,7 @@ class Session:
             created_at=self.created_at,
             message_count=len(self.messages),
             images_generated=len(self.images),
+            owner_uid=self.owner_uid,
         )
 
     def get_conversation_history(self) -> list[dict]:
@@ -83,11 +85,15 @@ class SessionManager:
     def __init__(self) -> None:
         self._sessions: dict[str, Session] = {}
 
-    def create(self, model: ImageModel, aspect_ratio: AspectRatio) -> Session:
-        session = Session(model=model, aspect_ratio=aspect_ratio)
+    def create(self, model: ImageModel, aspect_ratio: AspectRatio, owner_uid: str = "") -> Session:
+        session = Session(model=model, aspect_ratio=aspect_ratio, owner_uid=owner_uid)
         self._sessions[session.id] = session
         self._cleanup_expired()
         return session
+
+    def list_by_user(self, uid: str) -> list[Session]:
+        self._cleanup_expired()
+        return [s for s in self._sessions.values() if s.owner_uid == uid]
 
     def get(self, session_id: str) -> Session | None:
         session = self._sessions.get(session_id)
